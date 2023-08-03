@@ -30,41 +30,75 @@
 <details>
 <summary>Controller</summary>
 
-* 게시글 더보기 누를시 ajax를 통해 비동기 방식 사용
-```java
-@GetMapping("/list")
-	public String listPage(Model model) {
-		return "secondhandarticles/list";
-	}
-	
-	//더보기 누를 시 리스트 뿌리기
-	@GetMapping(
-			value="/list/{page}",
-			produces = MediaType.APPLICATION_JSON_VALUE)
-	@ResponseBody
-	public ResponseEntity<List<SecondHandArticleVO>> getArticles(@PathVariable("page") int page) {
-		Criteria cri = new Criteria(page);
-		
-		List<SecondHandArticleVO> list = secondHandArticlesService.getArticles(cri);
-		
-		return new ResponseEntity<>(list,HttpStatus.OK);
-	}
-```
 
-* 이미지 파일 뿌리기
+       //동네가게 진입, 게시물 가져오기
+	@GetMapping("/stores")
+	public String storeMain(Model model, ServletRequest servletRequest, HttpSession session, RedirectAttributes rttr,
+			StoresImagesVO imagesVO, HttpServletRequest request) {
+		
+		//게시물 리스트 가져오기
+		List<?> boardList = storesService.getList();
+		//view에 게시물 List 넘겨주기
+		model.addAttribute("list", boardList);
+		
+		//사장님 회원만 게시글 작성 가능하도록 category(업종)값 보유 확인 
+		String category = (String) session.getAttribute("category");
+		if (!(category == null)) {model.addAttribute("message", "1");}
+		
+		return "stores/stores";
+	}``
+
+* 게시글 작성자 프로필 이미지 파일 가져오기
 ```java
-	//섬네일 뿌리기(이미지중 한장만)
-	@GetMapping(value="/thumbnail/{articleNo}")
-	public Resource showThumbnail(@PathVariable("articleNo") int articleNo) throws MalformedURLException {
-		List<SecondHandAttachVO> list = secondHandAttachService.getArticleImage(articleNo);
-		StringBuilder fileFullPath = new StringBuilder("C:\\Users\\82104\\Desktop\\spring_ex\\teamproject\\carrotmarket\\src\\main\\webapp\\resources\\");
-		//만약 이미지가 없으면 고유 사진 한장 띄우기
-		if(list == null || list.size() == 0) {
-			fileFullPath.append("images/DaangnMarket_logo.png");
-		}else {
-			fileFullPath.append(list.get(0).getFilePath() + list.get(0).getFileName());
+	//게시글 작성자 프로필 이미지 가져오기 메서드
+	@GetMapping("images/{loginUser}")
+	public ResponseEntity<byte[]> storesImg(@PathVariable("loginUser") int loginUser) {
+
+		//게시물 작성자의 프로필 이미지 가져오기
+		MemberVO memberVO = storesService.getWriterImg(loginUser); 
+		String uploadPath;
+		String fileName;
+		String uuid;
+
+		//게시물 작성자가 프로필 이미지 미 등록시 기본이미지로 대체 시작
+		if (memberVO == null) {
+			uploadPath = "";
+			fileName = "default_profile.png";
+			uuid = "";
+			String imgPath = fileName;
+			File file = new File("C:/uploads/" + imgPath);
+
+			ResponseEntity<byte[]> result = null;
+			
+			try {
+				HttpHeaders header = new HttpHeaders();
+				header.add("Content-Type", Files.probeContentType(file.toPath()));
+				result = new ResponseEntity<>(FileCopyUtils.copyToByteArray(file), header, HttpStatus.OK);
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+			return result;
 		}
-		return new UrlResource("file:"+fileFullPath.toString());
+		//게시물 작성자가 프로필 이미지 미 등록시 기본이미지로 대체 끝;
+		
+		uploadPath = memberVO.getUploadPath();
+		fileName = memberVO.getFileName();
+		uuid = memberVO.getUuid();
+
+		String imgPath = uploadPath + "/" + "s_" + uuid + "_" + fileName;
+
+		File file = new File("C:/uploads/" + imgPath);
+
+		ResponseEntity<byte[]> result = null;
+
+		try {
+			HttpHeaders header = new HttpHeaders();
+			header.add("Content-Type", Files.probeContentType(file.toPath()));
+			result = new ResponseEntity<>(FileCopyUtils.copyToByteArray(file), header, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return result;
 	}
 ```
 </details>
