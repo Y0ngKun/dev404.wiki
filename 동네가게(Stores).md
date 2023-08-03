@@ -3,8 +3,8 @@
 ## SPRING PROJECT 당근마켓 클론코딩
 
 #### 개발 파트
-* 중고거래 게시판
-* 중고거래 채팅
+* 동네가게 게시판
+* 회원가입 프로필 이미지 구현
 
 #### 개발 코드
 
@@ -16,15 +16,11 @@
 
 *게시글
 <img src="https://github.com/dorandoran104/CarrotMarket_Clone/assets/117650784/dde4c4f4-961a-4e8d-892a-37586e00c84b">
-	
-* 채팅방 + 채팅 리스트
-<img src="https://github.com/dorandoran104/CarrotMarket_Clone/assets/117650784/2ce20de1-32a3-4018-952a-cf884158b32d">
-
 
 </details>	
 
 <details>
-<summary>중고거래 게시판</summary>
+<summary>동네가게 게시판</summary>
 
 <details>
  <summary>게시글 리스트</summary>
