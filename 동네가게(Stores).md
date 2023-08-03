@@ -16,7 +16,8 @@
 
 
 *게시글
-<img src="https://github.com/dorandoran104/CarrotMarket_Clone/assets/117650784/dde4c4f4-961a-4e8d-892a-37586e00c84b">
+![스크린샷 2023-07-31 174629](https://github.com/Y0ngKun/dev404/assets/28776573/ab359377-cfd5-46d7-acc9-aa88cfcd49f0)
+
 
 </details>	
 
