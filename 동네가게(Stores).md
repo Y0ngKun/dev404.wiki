@@ -30,7 +30,7 @@
 <details>
 <summary>Controller</summary>
 
-
+```java
        //동네가게 진입, 게시물 가져오기
 	@GetMapping("/stores")
 	public String storeMain(Model model, ServletRequest servletRequest, HttpSession session, RedirectAttributes rttr,
@@ -46,7 +46,8 @@
 		if (!(category == null)) {model.addAttribute("message", "1");}
 		
 		return "stores/stores";
-	}``
+	}
+```
 
 * 게시글 작성자 프로필 이미지 파일 가져오기
 ```java
