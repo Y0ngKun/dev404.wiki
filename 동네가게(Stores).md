@@ -14,7 +14,7 @@
 * 리스트
 ![스크린샷 2023-07-31 171951](https://github.com/Y0ngKun/dev404/assets/28776573/735a7a08-e0c4-4a3b-b2fd-31383f5bd645)
 
-
+<br>
 *게시글
 ![스크린샷 2023-07-31 174629](https://github.com/Y0ngKun/dev404/assets/28776573/ab359377-cfd5-46d7-acc9-aa88cfcd49f0)
 
