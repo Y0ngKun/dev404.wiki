@@ -12,7 +12,8 @@
 <summary>View</summary>
 
 * 리스트
-<img src="https://github.com/dorandoran104/CarrotMarket_Clone/assets/117650784/90bfba40-373f-4490-8b94-93db2235a3f0">
+![스크린샷 2023-07-31 171951](https://github.com/Y0ngKun/dev404/assets/28776573/735a7a08-e0c4-4a3b-b2fd-31383f5bd645)
+
 
 *게시글
 <img src="https://github.com/dorandoran104/CarrotMarket_Clone/assets/117650784/dde4c4f4-961a-4e8d-892a-37586e00c84b">
